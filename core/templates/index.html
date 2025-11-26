@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VlaDICK | Ресторан вишуканої кухні</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Vla<span>DICK</span>.</a>
+            <ul class="nav-links">
+                <li><a href="#hero">Головна</a></li>
+                <li><a href="#menu">Меню</a></li>
+                <li><a href="#reservation">Бронь</a></li>
+                <li><a href="#contacts">Контакти</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="animate-up">Мистецтво смаку <br> у кожній деталі</h1>
+            <p class="animate-up delay-1">Відчуйте атмосферу справжньої гастрономічної насолоди.</p>
+            <a href="#reservation" class="btn-gold animate-up delay-2">Забронювати стіл</a>
+        </div>
+    </section>
+
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert {{ message.tags }}">
+            {{ message }}
+            <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <section id="menu" class="section-padding">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2>Наше Меню</h2>
+                <div class="separator"></div>
+                <p>Авторські страви від шеф-кухаря</p>
+            </div>
+
+            {% if categories %}
+                {% for category in categories %}
+               <div class="category-nav-wrapper">
+        <div class="container">
+            <div class="category-scroll">
+                {% for category in categories %}
+                <a href="#cat-{{ category.id }}" class="cat-link">
+                    {{ category.name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+                    <div class="menu-grid">
+                        {% for item in category.items.all %}
+                        <div class="menu-item">
+                            <div class="item-image">
+                                {% if item.image %}
+                                    <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                                {% else %}
+                                    <div class="no-image-placeholder">No Photo</div>
+                                {% endif %}
+                            </div>
+                            <div class="item-details">
+                                <div class="item-header">
+                                    <h4>{{ item.name }}</h4>
+                                    <span class="price">{{ item.price }} ₴</span>
+                                </div>
+                                <p class="item-desc">{{ item.description }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="text-align:center; color: #888;">Меню поки що порожнє. Зайдіть в адмінку і додайте страви!</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section id="reservation" class="section-padding dark-bg">
+        <div class="container">
+            <div class="reservation-wrapper scroll-reveal">
+                <div class="form-text">
+                    <h2>Забронювати столик</h2>
+                    <p>Залиште заявку, і ми передзвонимо вам для підтвердження протягом 15 хвилин.</p>
+                </div>
+                
+                <form method="POST" class="reservation-form">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        {{ form.name }} {{ form.phone }}
+                    </div>
+                    <div class="input-group">
+                        {{ form.date }}
+                        {{ form.guests }}
+                    </div>
+                    <button type="submit" class="btn-gold btn-full">Підтвердити бронювання</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacts">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Vladick</h3>
+                <p>м. Тернопіль Вулиця Львівська 1 </p>
+            </div>
+            <div class="footer-col">
+                <p>+380 967 323 088</p>
+                <p>j1mbojovano@gmail.com</p>
+            </div>
+            <div class="footer-col social">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Vladick. Created with Django.
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
